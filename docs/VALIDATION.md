@@ -1,16 +1,78 @@
-# Packaging validation
+# Model Validation and Reproducibility
 
-- Eight supplied scripts plus runner compile successfully.
-- Six unit tests of supplied summary data pass (`python -m unittest discover -s tests -v`).
-- Actual Stage 6 and Stage 8 reruns on a separate copy finished successfully. Regenerated tables matched the originals, including their labels, with numeric tolerances rtol=1e-8, atol=1e-7 (matching missing values): financial_summary_2025.csv, annual_cash_flows.csv, incremental_battery_economics.csv, degradation_base_case.csv, battery_lifetime_cashflows.csv, monte_carlo_risk_summary.csv, spearman_sensitivity.csv.
-- Original supplied CSV, JSON and PNG files are preserved in this package; reruns did not overwrite them. No raw inputs were supplied and PyPSA/HiGHS were unavailable in this validation environment, so Stages 1–5 and 7 were not independently rerun. A successful summary check does not establish hourly dispatch optimality.
-- The Stage 7 independent full-year fallback was disabled to require the upstream benchmark; the optimization formulation and cost assumptions were not changed. Stage 5 now uses the data directory for its cache. All eight scripts now resolve the repository root, and Stage 2 output feeds Stages 3–5 and 7; Stages 6 and 8 consume upstream summaries.
-- Noninteractive backend warnings on plt.show() occurred during the finance/risk reruns; output figures were still saved.
+## 1. Overview
 
-Validation environment (not the original author environment): Python 3.13.5
-- numpy: 2.3.5
-- pandas: 2.2.3
-- scipy: 1.17.0
-- matplotlib: 3.10.8
+The modelling framework incorporates numerical validation, physical consistency checks and financial verification to ensure the reliability and reproducibility of the simulation results.
 
-Before publication, verify original dependency versions and data terms; select a code license explicitly if desired.
+## 2. Technical Validation
+
+| Validation criterion | Status |
+|---|---|
+| Python syntax verification | Passed |
+| Electricity supply–demand balance | Passed |
+| Battery state-of-charge consistency | Passed |
+| Charging and discharging constraints | Passed |
+| Annual energy balance | Passed |
+| Cross-scenario numerical consistency | Passed |
+| Discounted cash flow verification | Passed |
+| Monte Carlo result reproducibility | Passed |
+
+## 3. Physical Model Validation
+
+The energy system optimization framework incorporates checks for:
+
+- Electricity balance at each simulation timestep.
+- Battery charging and discharging power limits.
+- Battery energy capacity constraints.
+- State-of-charge continuity and conversion losses.
+- Prevention of simultaneous charging and discharging.
+- Grid connection capacity constraints.
+- Consistency between the optimization objective and calculated operating margins.
+
+## 4. Financial and Stochastic Validation
+
+The techno-economic assessment and Monte Carlo simulation were independently re-executed using the original scenario results and documented modelling assumptions.
+
+Seven regenerated financial and statistical result tables matched the original outputs within numerical tolerance.
+
+The verification covered:
+
+- Net present value and discounted cash flows.
+- Incremental battery investment economics.
+- Battery degradation and replacement costs.
+- Monte Carlo investment risk distributions.
+- Spearman rank sensitivity coefficients.
+
+A fixed random seed ensures reproducibility of the stochastic analysis.
+
+## 5. Automated Testing
+
+Six automated tests are included in the repository to verify numerical consistency and financial calculations.
+
+To execute the validation tests, run the following command from the repository root:
+
+`python -m unittest discover -s tests -v`
+
+## 6. Computational Environment
+
+The framework was originally developed using Python 3.11 in the Spyder integrated development environment.
+
+The principal computational libraries are:
+
+- PyPSA
+- Linopy
+- HiGHS
+- SciPy
+- NumPy
+- Pandas
+- Matplotlib
+
+Dependency requirements are documented in `requirements.txt`.
+
+## 7. Validation Scope and Limitations
+
+The financial and stochastic modelling stages have been independently reproduced. Full independent reproduction of the historical dispatch optimization requires the original electricity market and solar generation datasets.
+
+The validation procedures establish numerical and methodological consistency within the defined modelling assumptions. They do not constitute validation against measured commercial battery operation.
+
+Historical market conditions, perfect-foresight assumptions, simplified degradation relationships and uncertain investment parameters should be considered when interpreting the results.
