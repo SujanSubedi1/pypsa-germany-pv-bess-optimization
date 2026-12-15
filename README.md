@@ -127,4 +127,4 @@ The uploaded summaries support the findings above. Summary-level balance and dis
 - [PyPSA documentation](https://docs.pypsa.org/), [SciPy MILP](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html).
 - [Technical report](docs/technical_report.pdf) | [Data instructions](data/README.md) | [Licensing decision](docs/LICENSING.md).
 
-Code license: not yet selected by the author. Third-party data terms apply independently. Repository packaging and documentation prepared with AI assistance; modelling assumptions and results should be understood and verified by the author before publication.
+Third-party data terms apply independently. Repository packaging and modelling assumptions and results should be understood and verified by the author before publication.
