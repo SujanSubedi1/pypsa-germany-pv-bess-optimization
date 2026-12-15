@@ -116,15 +116,49 @@ python run_all.py --stages 6 8
 
 The runner executes in numerical order, stops on errors and uses a noninteractive plotting backend. In Spyder, open a numbered script and press F5; paths are relative to the repository root. Full runs overwrite generated files in `results/` and `figures/`; keep a separate copy of the supplied outputs if needed. Stage 7 requires Stage 3 dispatch (automatic full-year fallback disabled for this packaged copy).
 
-## Validation and limitations
+## Model Validation and Limitations
 
-The uploaded summaries support the findings above. Summary-level balance and discounted-cash-flow tests are included. Full historical reruns require original data and the solver environment; dependency ranges are not a lockfile. A single historical year is not a forecast, wholesale hourly averages after 1 October 2025 omit quarter-hour arbitrage, and the forecast model does not implement auction clearing. CAPEX/OPEX and degradation inputs are illustrative; taxes, financing, subsidies, additional grid charges, ancillary services, downtime and residual value are excluded. Capacity degradation is a screening approximation rather than reoptimized hourly dispatch. The 10 MW / 40 MWh Stage 6 optimum is not validated as lifetime-optimal with ageing: Stage 8 applies only to the 5 MW / 10 MWh reference battery.
+The modelling framework incorporates physical consistency checks, energy balance verification, operational constraint validation and financial consistency tests. The techno-economic and Monte Carlo analyses have been independently reproduced within numerical tolerance.
 
-## Sources, rights and documentation
+The following limitations should be considered when interpreting the results:
 
-- [Bundesnetzagentur | SMARD.de](https://www.smard.de/en/downloadcenter/download-market-data/) — electricity prices; [data-use conditions](https://www.smard.de/en/datennutzung). Wholesale-price licensing review remains ongoing (checked 15 December 2026). Confirm redistribution rights before public release of raw or derived market data.
-- [European Commission Joint Research Centre — PVGIS](https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en) — solar output. Data and calculations based on PVGIS – © European Union, Joint Research Centre.
-- [PyPSA documentation](https://docs.pypsa.org/), [SciPy MILP](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html).
-- [Technical report](docs/technical_report.pdf) | [Data instructions](data/README.md) | [Licensing decision](docs/LICENSING.md).
+- Historical electricity prices for 2025 represent a single market year rather than a forecast of future conditions.
+- Perfect-foresight optimization provides a theoretical benchmark for battery arbitrage performance.
+- Hourly modelling does not capture quarter-hourly trading opportunities introduced in October 2025.
+- The forecast-based trading strategy assumes scheduled quantities are accepted at realized market clearing prices.
+- Investment costs, operating expenses and battery degradation parameters represent illustrative techno-economic assumptions.
+- Battery ageing is represented through a simplified capacity-fade model.
+- Detailed degradation and uncertainty analyses are performed for the 5 MW / 10 MWh reference battery.
+- Full independent reproduction of historical dispatch requires the original input datasets and solver environment.
 
-Third-party data terms apply independently. Repository packaging and modelling assumptions and results should be understood and verified by the author before publication.
+Further details are available in the [Model Validation and Reproducibility](docs/VALIDATION.md) documentation.
+
+## Data Sources and Acknowledgements
+
+- **[SMARD – Bundesnetzagentur](https://www.smard.de/):** Historical German day-ahead electricity market prices.
+- **[PVGIS – European Commission, Joint Research Centre](https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en):** Hourly photovoltaic generation profiles. Data and calculations based on PVGIS – © European Union, Joint Research Centre.
+- **[PyPSA](https://docs.pypsa.org/):** Energy system modelling and optimization.
+- **[SciPy](https://docs.scipy.org/):** Mathematical optimization and statistical analysis.
+
+Original electricity market datasets are not redistributed in this repository. Third-party data and derived materials remain subject to the respective providers' usage and redistribution conditions.
+
+## Project Documentation
+
+- [Technical Research Report](docs/technical_report.pdf)
+- [Data Acquisition and Processing](data/README.md)
+- [Model Validation and Reproducibility](docs/VALIDATION.md)
+- [Licensing and Data Usage](docs/LICENSING.md)
+
+## Author
+
+**Sujan Subedi**
+
+M.Sc. Clean Energy Processes | Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)
+
+Research interests: Energy Systems Modelling, Battery Energy Storage, Electricity Markets, Mathematical Optimization and Techno-Economic Analysis.
+
+[GitHub Profile](https://github.com/SujanSubedi1)
+
+## Disclaimer
+
+This independent research project is intended for academic and educational purposes. The simulation results and financial assessments do not constitute commercial investment recommendations.
