@@ -1,0 +1,12 @@
+{
+  "benchmark_source": "Stage 3 PyPSA/HiGHS dispatch (validated feasible benchmark)",
+  "battery_MW": 5.0,
+  "battery_MWh": 10.0,
+  "grid_MW": 5.0,
+  "round_trip_efficiency": 0.9,
+  "mip_rel_gap": 0.0001,
+  "horizon": "current plus next local delivery day; execute first only; look-ahead terminal SOC zero",
+  "forecast": "previous published local hourly profile; cold-start first day idle; no future realized prices",
+  "cleared": "known current delivery prices after auction; not a pre-auction bidding strategy",
+  "settlement": "actual hourly price, full scheduled quantity assumed accepted; no fees or bid/imbalance modeling"
+}

@@ -1,0 +1,27 @@
+Indicator,Value
+Battery power (MW),5.0
+Battery capacity (MWh),10.0
+Grid connection (MW),5.0
+Storage duration (hours),2.0
+Round-trip efficiency (%),90.0
+Energy purchased (MWh),6926.543462212406
+Energy sold (MWh),6233.889115991165
+Energy losses (MWh),692.6543462212403
+Equivalent full cycles,657.109609582189
+Average cycles per day,1.8003003002251754
+Discharge capacity factor (%),14.232623552491244
+Charging hours,1948.0
+Discharging hours,1317.0
+Idle hours,5495.0
+Purchase cost (EUR),396426.03014293336
+Sales revenue (EUR),855068.3181902866
+Annual arbitrage margin (EUR),458642.2880473534
+Average purchase price (EUR/MWh),57.232879906929945
+Average selling price (EUR/MWh),137.16450554066904
+Average realized spread (EUR/MWh),79.93162563373909
+Negative-price hours,573.0
+Negative-price charging (MWh),1125.890890251075
+Negative-price charging payments (EUR),18992.645344341887
+Annual margin per MW (EUR/MW/year),91728.45760947067
+Annual margin per MWh (EUR/MWh/year),45864.228804735336
+Margin per equivalent cycle (EUR),697.9692297286181

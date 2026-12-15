@@ -1,0 +1,11 @@
+Indicator,Value
+Total observations,8760.0
+Mean price,89.32191210045661
+Median price,92.43
+Minimum price,-250.32
+Maximum price,583.4
+Standard deviation,52.10157249457438
+Negative-price hours,573.0
+Zero-price hours,82.0
+Positive-price hours,8105.0
+Negative-price frequency (%),6.541095890410959

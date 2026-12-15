@@ -1,0 +1,9 @@
+Timestamp_UTC,Estimated_power_W_per_kWp,PV_CF,Method,Estimated_PV_MWh
+2025-04-03 07:00:00,353.17634,0.35317634,Linear time interpolation of internal hourly gap,3.5317634
+2025-05-21 13:00:00,113.38171,0.11338171,Linear time interpolation of internal hourly gap,1.1338171
+2025-09-29 12:00:00,523.90673,0.52390673,Linear time interpolation of internal hourly gap,5.2390673
+2025-10-06 12:00:00,50.8017025,0.0508017025,Linear time interpolation of internal hourly gap,0.508017025
+2025-11-11 12:00:00,151.88636625,0.15188636625000002,Linear time interpolation of internal hourly gap,1.5188636625000003
+2025-11-11 13:00:00,109.14860250000001,0.10914860250000001,Linear time interpolation of internal hourly gap,1.091486025
+2025-11-11 14:00:00,66.41083875000001,0.06641083875,Linear time interpolation of internal hourly gap,0.6641083875
+2025-11-16 08:00:00,280.726715,0.280726715,Linear time interpolation of internal hourly gap,2.8072671500000004

@@ -1,0 +1,22 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.spyproject/
+.ipynb_checkpoints/
+.env
+# Keep input data local (data documentation is tracked).
+/data/*
+!/data/README.md
+# Hourly series may reproduce original market prices.
+/results/cleaned_prices_2025.csv
+/results/*dispatch*2025.csv
+/results/battery_dispatch_results.csv
+/results/pv_profile_2025.csv
+# Large generated uncertainty samples
+/results/monte_carlo_draws.csv
+# OS/editor files
+.DS_Store
+Thumbs.db
+*.tmp

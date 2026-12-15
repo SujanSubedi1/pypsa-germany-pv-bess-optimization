@@ -1,0 +1,71 @@
+{
+  "seed": 42,
+  "draws_per_strategy": 10000,
+  "triangular_ranges": {
+    "Margin_multiplier": [
+      0.6,
+      1.0,
+      1.4
+    ],
+    "Battery_CAPEX_multiplier": [
+      0.75,
+      1.0,
+      1.3
+    ],
+    "OPEX_multiplier": [
+      0.8,
+      1.0,
+      1.25
+    ],
+    "Discount_rate": [
+      0.05,
+      0.07,
+      0.1
+    ],
+    "Calendar_fade_per_year": [
+      0.005,
+      0.01,
+      0.02
+    ],
+    "Cycle_life_to_20pct_fade": [
+      4000.0,
+      6000.0,
+      8000.0
+    ]
+  },
+  "base_calendar_fade": 0.01,
+  "base_cycle_life": 6000.0,
+  "cycle_fade_reference": 0.2,
+  "replacement_threshold": 0.8,
+  "replacement_enabled": true,
+  "replacement_energy_cost_fraction": 0.65,
+  "finance": {
+    "years": 15.0,
+    "discount_rate": 0.07,
+    "pv_eur_kwp": 800.0,
+    "bess_eur_kwh": 150.0,
+    "bess_eur_kw": 150.0,
+    "grid_eur_kw": 100.0,
+    "pv_om": 0.015,
+    "bess_om": 0.02,
+    "grid_om": 0.01,
+    "pv_margin_decline": 0.005,
+    "bess_margin_decline": 0.02,
+    "stage4_grid_mw": 10.0,
+    "source": "Illustrative user-editable assumptions, not vendor quotes",
+    "limitations": "2025 perfect-foresight hourly margin repeated with proxy declines; no tax, debt, subsidies, replacement, salvage or additional trading/grid variable fees; no dispatch reoptimization"
+  },
+  "rolling": {
+    "benchmark_source": "Stage 3 PyPSA/HiGHS dispatch (validated feasible benchmark)",
+    "battery_MW": 5.0,
+    "battery_MWh": 10.0,
+    "grid_MW": 5.0,
+    "round_trip_efficiency": 0.9,
+    "mip_rel_gap": 0.0001,
+    "horizon": "current plus next local delivery day; execute first only; look-ahead terminal SOC zero",
+    "forecast": "previous published local hourly profile; cold-start first day idle; no future realized prices",
+    "cleared": "known current delivery prices after auction; not a pre-auction bidding strategy",
+    "settlement": "actual hourly price, full scheduled quantity assumed accepted; no fees or bid/imbalance modeling"
+  },
+  "model": "Annual additive fade relative to initial rated capacity; annual throughput and margin scale with beginning SOH. No additional Stage 6 margin decline applied. Replacement at start of next year restores SOH; if disabled, retire at threshold. No dispatch re-optimization, chemistry-specific calibration, tax, financing, salvage, variable fees or separate replacement downtime. Real lifetime multipliers held fixed, independent draws paired across strategies. Not a forecast probability."
+}
